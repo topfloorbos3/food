@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>🔗 KENYA BITE · NFT marketplace</title>
+    <!-- Font & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #faf8f6;
+            color: #1e1e2a;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* HEADER */
+        header {
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.04);
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(8px);
+            background: rgba(255,255,255,0.85);
+        }
+
+        .header-flex {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.6rem;
+            letter-spacing: -0.02em;
+        }
+        .logo i {
+            background: #e34f2c;
+            color: white;
+            padding: 10px 12px;
+            border-radius: 40px;
+            font-size: 1.4rem;
+        }
+        .logo span {
+            color: #e34f2c;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #2d2d3f;
+        }
+        .nav-links a:hover {
+            color: #e34f2c;
+        }
+        .btn-outline {
+            border: 1.5px solid #1e1e2a;
+            background: transparent;
+            padding: 8px 22px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .btn-outline:hover {
+            background: #1e1e2a;
+            color: white;
+        }
+
+        /* HERO */
+        .hero {
+            padding: 48px 0 32px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+        .hero-text {
+            flex: 1 1 300px;
+        }
+        .hero-text h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.2;
+        }
+        .hero-text h1 i {
+            color: #e34f2c;
+        }
+        .hero-text p {
+            margin: 20px 0 28px;
+            font-size: 1.15rem;
+            color: #3c3c4e;
+            max-width: 480px;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: #f0ede8;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            margin-bottom: 12px;
+        }
+        .hero-badge i {
+            color: #e34f2c;
+            margin-right: 6px;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 36px;
+            margin-top: 24px;
+        }
+        .hero-stats div {
+            font-weight: 600;
+        }
+        .hero-stats small {
+            display: block;
+            font-weight: 400;
+            color: #6b6b7e;
+            font-size: 0.8rem;
+        }
+
+        .hero-image {
+            flex: 1 1 300px;
+            background: linear-gradient(145deg, #f0ede8, #e8e2da);
+            border-radius: 60px 60px 60px 10px;
+            padding: 20px 20px 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            min-height: 200px;
+        }
+        .hero-image .food-emoji {
+            font-size: 4.2rem;
+            line-height: 1;
+            background: white;
+            padding: 16px 20px;
+            border-radius: 40px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+        }
+
+        /* SECTION TITLE */
+        .section-title {
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin: 48px 0 16px;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .section-title i {
+            color: #e34f2c;
+            font-size: 1.8rem;
+        }
+
+        /* NFT GRID */
+        .nft-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 28px;
+            margin: 12px 0 40px;
+        }
+
+        .nft-card {
+            background: white;
+            border-radius: 36px;
+            padding: 20px 18px 22px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.02);
+            transition: 0.2s ease;
+            border: 1px solid #f0ede8;
+            display: flex;
+            flex-direction: column;
+        }
+        .nft-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 35px -8px rgba(0,0,0,0.08);
+            border-color: #e0d9d0;
+        }
+
+        .nft-card .brand-tag {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #e34f2c;
+            background: #fcebe6;
+            padding: 4px 14px;
+            border-radius: 30px;
+            display: inline-block;
+            margin-bottom: 12px;
+            align-self: flex-start;
+        }
+
+        .nft-art {
+            background: #f4f0ea;
+            border-radius: 28px;
+            padding: 18px 10px;
+            text-align: center;
+            font-size: 3.2rem;
+            margin-bottom: 16px;
+            min-height: 110px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .nft-art small {
+            font-size: 0.7rem;
+            color: #6b6b7e;
+            background: white;
+            padding: 2px 12px;
+            border-radius: 30px;
+        }
+
+        .nft-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+        }
+        .nft-desc {
+            color: #55556a;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+            flex: 1;
+        }
+
+        .nft-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #edebe8;
+            padding-top: 16px;
+            margin-top: 6px;
+        }
+
+        .nft-price {
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        .nft-price small {
+            font-weight: 400;
+            font-size: 0.7rem;
+            color: #6b6b7e;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .btn-primary {
+            background: #1e1e2a;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary i {
+            font-size: 0.9rem;
+        }
+        .btn-primary:hover {
+            background: #e34f2c;
+            transform: scale(0.97);
+        }
+
+        .btn-secondary {
+            background: #f0ede8;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .btn-secondary:hover {
+            background: #ddd6cd;
+        }
+
+        .legal-banner {
+            background: #fcf8f2;
+            border-left: 6px solid #e34f2c;
+            padding: 18px 24px;
+            border-radius: 20px;
+            margin: 32px 0 16px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .legal-banner p {
+            font-size: 0.9rem;
+            color: #3c3c4e;
+            max-width: 700px;
+        }
+        .legal-banner i {
+            color: #e34f2c;
+            margin-right: 8px;
+        }
+
+        footer {
+            border-top: 1px solid #e6e1da;
+            margin-top: 48px;
+            padding: 32px 0 24px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 20px;
+            font-size: 0.85rem;
+            color: #5c5c72;
+        }
+        footer a {
+            color: #1e1e2a;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        footer a:hover {
+            color: #e34f2c;
+        }
+
+        /* Responsive */
+        @media (max-width: 700px) {
+            .hero-text h1 { font-size: 2.2rem; }
+            .nav-links { gap: 16px; flex-wrap: wrap; }
+            .header-flex { flex-direction: column; align-items: stretch; }
+            .hero-stats { flex-wrap: wrap; gap: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-flex">
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                KENYA<span>BITE</span>
+            </div>
+            <div class="nav-links">
+                <a href="#">Marketplace</a>
+                <a href="#">How it works</a>
+                <a href="#">Brands</a>
+                <button class="btn-outline" id="connectWalletBtn"><i class="fas fa-wallet"></i> Connect wallet</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-text">
+                <div class="hero-badge">
+                    <i class="fas fa-bolt"></i> Now live · Kenyan flavours
+                </div>
+                <h1>Collect <i>digital bites</i> <br>from your favourite <br>local fast-food</h1>
+                <p>Own a piece of Kenyan food culture. Limited-edition NFTs from Naivas, Galito's, KFC, Java & more — with real-world perks.</p>
+                <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+                    <button class="btn-primary"><i class="fas fa-store"></i> Explore drops</button>
+                    <button class="btn-secondary"><i class="fas fa-play-circle"></i> Watch story</button>
+                </div>
+                <div class="hero-stats">
+                    <div>1.2K <small>collectors</small></div>
+                    <div>8 <small>brands</small></div>
+                    <div>24 <small>editions</small></div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <span class="food-emoji">🍔</span>
+                <span class="food-emoji">🍗</span>
+                <span class="food-emoji">🍕</span>
+                <span class="food-emoji">☕</span>
+                <span class="food-emoji">🍟</span>
+            </div>
+        </section>
+
+        <!-- NFT GRID -->
+        <div class="section-title">
+            <i class="fas fa-fire"></i> Limited drops · live now
+        </div>
+
+        <div class="nft-grid" id="nftGrid">
+            <!-- Cards will be injected by JS -->
+        </div>
+
+        <!-- LEGAL & PARTNERSHIP NOTE -->
+        <div class="legal-banner">
+            <div>
+                <i class="fas fa-gavel"></i>
+                <strong>Licensed &amp; partnered</strong>
+                <p style="margin-top: 4px;">All NFTs are minted under official brand agreements. Royalties support local restaurants. Kenya VASP Act compliant — pending CMA licence.</p>
+            </div>
+            <button class="btn-secondary" style="white-space: nowrap;"><i class="fas fa-file-contract"></i> View IP policy</button>
+        </div>
+
+        <!-- PARTNER LOGOS (mock) -->
+        <div style="display: flex; gap: 28px; flex-wrap: wrap; align-items: center; justify-content: center; padding: 10px 0 20px; opacity: 0.7; font-weight: 600; font-size: 0.85rem; color: #4a4a5e;">
+            <span><i class="fas fa-check-circle" style="color: #e34f2c;"></i> Galito’s</span>
+            <span><i class="fas fa-check-circle" style="color: #e34f2c;"></i> KFC Langata</span>
+            <span><i class="fas fa-check-circle" style="color: #e34f2c;"></i> Java House</span>
+            <span><i class="fas fa-check-circle" style="color: #e34f2c;"></i> Pizza Hut</span>
+            <span><i class="fas fa-check-circle" style="color: #e34f2c;"></i> McFrys</span>
+            <span><i class="fas fa-check-circle" style="color: #e34f2c;"></i> Noodles &amp; Dumplings</span>
+        </div>
+
+        <footer>
+            <div>© 2026 KENYABITE · built in Nairobi</div>
+            <div>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#" style="margin-left: 18px;"><i class="fab fa-instagram"></i></a>
+                <a href="#" style="margin-left: 18px;"><i class="fab fa-discord"></i></a>
+                <a href="#" style="margin-left: 18px;"><i class="fas fa-envelope"></i></a>
+            </div>
+            <div>
+                <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Licence</a>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        (function() {
+            // ---------- NFT DATA ----------
+            const nfts = [
+                {
+                    id: 1,
+                    brand: 'Galito\'s',
+                    title: 'Peri-Peri Flame',
+                    desc: 'Golden chicken wing NFT · unlocks 1 free meal at Galito’s Langata.',
+                    emoji: '🍗',
+                    price: '0.035 ETH',
+                    fiat: '≈ KES 8,200',
+                    edition: '1/50'
+                },
+                {
+                    id: 2,
+                    brand: 'KFC',
+                    title: 'Colonel\'s Bucket',
+                    desc: 'Original Recipe bucket art — includes a secret menu code.',
+                    emoji: '🍔',
+                    price: '0.028 ETH',
+                    fiat: '≈ KES 6,600',
+                    edition: '1/40'
+                },
+                {
+                    id: 3,
+                    brand: 'Java House',
+                    title: 'Nairobi Brew',
+                    desc: 'Barista edition · redeem a premium coffee tasting experience.',
+                    emoji: '☕',
+                    price: '0.022 ETH',
+                    fiat: '≈ KES 5,200',
+                    edition: '1/30'
+                },
+                {
+                    id: 4,
+                    brand: 'Pizza Hut',
+                    title: 'Pepperoni Skyline',
+                    desc: 'Collectible pizza slice with a view of Nairobi skyline.',
+                    emoji: '🍕',
+                    price: '0.030 ETH',
+                    fiat: '≈ KES 7,100',
+                    edition: '1/45'
+                },
+                {
+                    id: 5,
+                    brand: 'McFrys',
+                    title: 'Golden Crisp',
+                    desc: 'Limited double-fry edition · classic fries art.',
+                    emoji: '🍟',
+                    price: '0.018 ETH',
+                    fiat: '≈ KES 4,300',
+                    edition: '1/60'
+                },
+                {
+                    id: 6,
+                    brand: 'Noodles & Dumplings',
+                    title: 'Umami Bowl',
+                    desc: 'Asian fusion NFT · includes a voucher for a free dumpling platter.',
+                    emoji: '🍜',
+                    price: '0.025 ETH',
+                    fiat: '≈ KES 5,900',
+                    edition: '1/35'
+                }
+            ];
+
+            // ---------- RENDER ----------
+            const grid = document.getElementById('nftGrid');
+            if (!grid) return;
+
+            function renderCards() {
+                grid.innerHTML = '';
+                nfts.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'nft-card';
+
+                    card.innerHTML = `
+                        <span class="brand-tag"><i class="fas fa-tag"></i> ${item.brand}</span>
+                        <div class="nft-art">
+                            ${item.emoji}
+                            <small>${item.edition}</small>
+                        </div>
+                        <div class="nft-title">${item.title}</div>
+                        <div class="nft-desc">${item.desc}</div>
+                        <div class="nft-footer">
+                            <div class="nft-price">
+                                ${item.price}
+                                <small>${item.fiat}</small>
+                            </div>
+                            <button class="btn-primary" data-id="${item.id}">
+                                <i class="fas fa-shopping-bag"></i> Buy
+                            </button>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+
+                // attach buy handlers
+                document.querySelectorAll('.btn-primary[data-id]').forEach(btn => {
+                    btn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        const id = parseInt(this.dataset.id, 10);
+                        const nft = nfts.find(n => n.id === id);
+                        if (nft) {
+                            alert(`🛒 You are about to purchase "${nft.title}"\nPrice: ${nft.price} (${nft.fiat})\n\nThis is a demo. In production, wallet connect + mint would follow.`);
+                        }
+                    });
+                });
+            }
+
+            renderCards();
+
+            // ---------- WALLET CONNECT (demo) ----------
+            const walletBtn = document.getElementById('connectWalletBtn');
+            if (walletBtn) {
+                walletBtn.addEventListener('click', function() {
+                    const isConnected = this.textContent.includes('Connected');
+                    if (isConnected) {
+                        this.innerHTML = '<i class="fas fa-wallet"></i> Connect wallet';
+                        this.style.background = 'transparent';
+                        this.style.color = '#1e1e2a';
+                    } else {
+                        this.innerHTML = '<i class="fas fa-check-circle"></i> Connected (demo)';
+                        this.style.background = '#e34f2c';
+                        this.style.color = 'white';
+                        this.style.borderColor = '#e34f2c';
+                    }
+                });
+            }
+
+            // Additional interactivity: hero buttons
+            document.querySelector('.btn-primary')?.addEventListener('click', function(e) {
+                if (this.textContent.includes('Explore')) {
+                    document.querySelector('.nft-grid')?.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+
+            // legal banner button
+            document.querySelector('.legal-banner .btn-secondary')?.addEventListener('click', function() {
+                alert('📜 IP & Licensing summary:\nAll brand NFTs are minted under official trademark agreements. Royalties split 70/30 with partner brands. Pending VASP licence application with CMA Kenya.');
+            });
+
+        })();
+    </script>
+</body>
+</html>
